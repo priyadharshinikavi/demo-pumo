@@ -9,33 +9,6 @@
     el.scrollIntoView({behavior:'smooth', block:'start'});
   }
 
-  // Footer Previous/Next buttons (page-to-page links)
-  // Supports optional data-prev-url/data-next-url attributes.
-  var historyPrev = document.getElementById('historyPrevBtn');
-  var historyNext = document.getElementById('historyNextBtn');
-
-  if(historyPrev){
-    historyPrev.addEventListener('click', function(){
-      var url = historyPrev.getAttribute('data-prev-url');
-      if(url){
-        window.location.href = url;
-        return;
-      }
-      window.history.back();
-    });
-  }
-
-  if(historyNext){
-    historyNext.addEventListener('click', function(){
-      var url = historyNext.getAttribute('data-next-url');
-      if(url){
-        window.location.href = url;
-        return;
-      }
-      window.history.forward();
-    });
-  }
-
   // Page fade effect (triggered in HTML via a class; keep JS minimal)
 
   // Courses page: auto-scroll to department section from URL hash
@@ -51,109 +24,19 @@
     });
   }
 
-  // AI Chatbot
-  var chatToggle = document.getElementById('chat-toggle');
-  var chatWidget = document.getElementById('chat-widget');
-  var chatInput = document.getElementById('chat-input');
-  var chatSend = document.getElementById('chat-send');
-  var chatMessages = document.getElementById('chat-messages');
-
-  var BOT = {
-    'hi': 'Welcome to PUMO Technovation Career Guides. How can I help you today?',
-    'hello': 'Hello. Please tell me which course or department you are interested in.',
-    'how are you': 'I’m doing great! Thanks for asking. Ready to explore your career path?',
-    'which course is best for me': 'It depends on your interest. If you like coding & software, try Full Stack / Java / Python. For electronics, explore ECE courses. For creativity, check MONZ Creative School.',
-    'what courses are available': 'We offer IT, MECH, ECE, EEE, and MONZ Creative School courses. Visit the Courses page to see the full list.',
-    'which branch is nearest': 'Share your location/area (city & locality), and I’ll suggest the nearest branch from our Branches carousel on the About page.',
-    'what is ai': 'AI (Artificial Intelligence) is technology that enables machines to learn, reason, and perform tasks that normally require human intelligence.',
-    'do you provide placements': 'Yes. We support students with placement guidance and placement opportunities through our training and placement cell.',
-    'what is the course duration': 'Course durations vary by program. After you choose a course, our team will guide you with the exact duration during enrollment.',
-    'how can i enroll': 'Click the Enroll button on the Courses page. You can also contact us from the Contact section (if available).'
-  };
-
-  function normalize(s){
-    return (s||'').toString().trim().toLowerCase();
-  }
-
-  function addBubble(text, cls){
-    var div = document.createElement('div');
-    div.className = 'chat-bubble ' + cls;
-    div.textContent = text;
-    chatMessages.appendChild(div);
-    chatMessages.scrollTop = chatMessages.scrollHeight;
-  }
-
-  function botReply(userText){
-    var t = normalize(userText);
-
-    // Quick matching with includes for flexibility
-    if(t === 'hi') return BOT['hi'];
-    if(t === 'hello') return BOT['hello'];
-    if(t === 'how are you') return BOT['how are you'];
-    if(t.includes('best for me')) return BOT['which course is best for me'];
-    if(t.includes('available')) return BOT['what courses are available'];
-    if(t.includes('nearest') || t.includes('branch')) return BOT['which branch is nearest'];
-    if(t === 'what is ai' || t.includes('what is ai') || t.includes('ai')) return BOT['what is ai'];
-    if(t.includes('placements') || t.includes('placement')) return BOT['do you provide placements'];
-    if(t.includes('duration')) return BOT['what is the course duration'];
-    if(t.includes('enroll') || t.includes('admission') || t.includes('enrolling')) return BOT['how can i enroll'];
-
-    // fallback
-    return 'I can help with: best course for you, available courses, nearest branch, AI basics, placements, duration, and enrollment. Try one of the suggested questions.';
-  }
-
-  function sendMessage(){
-    if(!chatInput || !chatMessages) return;
-    var value = chatInput.value;
-    if(!value || !value.trim()) return;
-
-    addBubble(value, 'chat-user');
-    chatInput.value = '';
-
-    // simulate thinking
-    setTimeout(function(){
-      addBubble(botReply(value), 'chat-bot');
-    }, 450);
-  }
-
-  if(chatToggle && chatWidget){
-    chatToggle.addEventListener('click', function(){
-      chatWidget.style.display = (chatWidget.style.display === 'block') ? 'none' : 'block';
-    });
-  }
-
-  if(chatSend && chatInput){
-    chatSend.addEventListener('click', sendMessage);
-    chatInput.addEventListener('keydown', function(e){
-      if(e.key === 'Enter') sendMessage();
-    });
-  }
-
   // Departments redirect buttons (optional convenience if used anywhere else)
   function createFloatingNavButtons(){
     var currentFile = window.location.pathname.split('/').pop() || 'index.html';
     if (currentFile === '') currentFile = 'index.html';
 
         var fallbackFlow = {
-      'index.html': { prev: 'thankyou.html', next: 'about.html' },
+      'index.html': { prev: '', next: 'about.html' },
       'about.html': { prev: 'index.html', next: 'departments.html' },
       'departments.html': { prev: 'about.html', next: 'courses.html' },
       'courses.html': { prev: 'departments.html', next: 'placements.html' },
-      'placements.html': { prev: 'courses.html', next: 'thankyou.html' },
-      'thankyou.html': { prev: 'placements.html', next: 'index.html' },
-      'course-details-full-stack-python.html': { prev: 'course-details-digital-marketing.html', next: 'course-details-full-stack-java.html' },
-      'course-details-full-stack-java.html': { prev: 'course-details-full-stack-python.html', next: 'course-details-software-testing.html' },
-      'course-details-software-testing.html': { prev: 'course-details-full-stack-java.html', next: 'course-details-manual-testing.html' },
-      'course-details-manual-testing.html': { prev: 'course-details-software-testing.html', next: 'course-details-automation-testing.html' },
-      'course-details-automation-testing.html': { prev: 'course-details-manual-testing.html', next: 'course-details-artificial-intelligence.html' },
-      'course-details-artificial-intelligence.html': { prev: 'course-details-automation-testing.html', next: 'course-details-data-science.html' },
-      'course-details-data-science.html': { prev: 'course-details-artificial-intelligence.html', next: 'course-details-data-analyst.html' },
-      'course-details-data-analyst.html': { prev: 'course-details-data-science.html', next: 'course-details-business-analyst.html' },
-      'course-details-business-analyst.html': { prev: 'course-details-data-analyst.html', next: 'course-details-cyber-security.html' },
-      'course-details-cyber-security.html': { prev: 'course-details-business-analyst.html', next: 'course-details-aws-devops.html' },
-      'course-details-aws-devops.html': { prev: 'course-details-cyber-security.html', next: 'course-details-generative-ai.html' },
-      'course-details-generative-ai.html': { prev: 'course-details-aws-devops.html', next: 'course-details-masters-in-cad-cam.html' },
-      'course-details-masters-in-cad-cam.html': { prev: 'course-details-generative-ai.html', next: 'course-details-autocad.html' },
+      'placements.html': { prev: 'courses.html', next: 'contact.html' },
+      'thankyou.html': { prev: '', next: '' },
+      'course-details-masters-in-cad-cam.html': { prev: 'course-details-digital-marketing.html', next: 'course-details-autocad.html' },
       'course-details-autocad.html': { prev: 'course-details-masters-in-cad-cam.html', next: 'course-details-solidworks.html' },
       'course-details-solidworks.html': { prev: 'course-details-autocad.html', next: 'course-details-catia.html' },
       'course-details-catia.html': { prev: 'course-details-solidworks.html', next: 'course-details-creo.html' },
@@ -196,7 +79,12 @@
       'course-details-graphic-design.html': { prev: 'course-details-japanese.html', next: 'course-details-ui-ux-design.html' },
       'course-details-ui-ux-design.html': { prev: 'course-details-graphic-design.html', next: 'course-details-video-editing.html' },
       'course-details-video-editing.html': { prev: 'course-details-ui-ux-design.html', next: 'course-details-digital-marketing.html' },
-      'course-details-digital-marketing.html': { prev: 'course-details-video-editing.html', next: 'course-details-full-stack-python.html' },
+      'course-details-digital-marketing.html': { prev: 'course-details-video-editing.html', next: 'course-details-masters-in-cad-cam.html' },
+      'career-placement-page.html': { prev: 'courses.html', next: 'contact.html' },
+      'contact.html': { prev: 'placements.html', next: '' },
+      'course-details-automotive-design-catia.html': { prev: 'course-details-solidworks.html', next: 'course-details-creo.html' },
+      'course-details-catia-surface-trims-gsd.html': { prev: 'course-details-solidworks.html', next: 'course-details-creo.html' },
+      'course-details-masters-in-automotive-design-nx-cad.html': { prev: 'course-details-creo.html', next: 'course-details-mastercam.html' }
     };
 
     var footerPrev = document.getElementById('historyPrevBtn');
@@ -213,12 +101,16 @@
       nextUrl = fallbackFlow[currentFile].next;
     }
     
+    var floatNav = document.createElement('nav');
+    floatNav.className = 'floating-nav';
+    floatNav.setAttribute('aria-label', 'Page navigation');
+
     if (prevUrl) {
       var prevBtn = document.createElement('button');
       prevBtn.id = 'floatingPrevBtn';
       prevBtn.className = 'floating-side-btn floating-prev';
       prevBtn.setAttribute('aria-label', 'Previous Page');
-      prevBtn.innerHTML = '&#8592;'; // Left Arrow
+      prevBtn.innerHTML = '<span class="fnav-ico" aria-hidden="true">&#8592;</span><span class="fnav-label">Prev</span>';
       prevBtn.type = 'button';
       
       prevBtn.addEventListener('click', function() {
@@ -228,7 +120,7 @@
           window.location.href = prevUrl;
         }
       });
-      document.body.appendChild(prevBtn);
+      floatNav.appendChild(prevBtn);
     }
     
     if (nextUrl) {
@@ -236,7 +128,7 @@
       nextBtn.id = 'floatingNextBtn';
       nextBtn.className = 'floating-side-btn floating-next';
       nextBtn.setAttribute('aria-label', 'Next Page');
-      nextBtn.innerHTML = '&#8594;'; // Right Arrow
+      nextBtn.innerHTML = '<span class="fnav-label">Next</span><span class="fnav-ico" aria-hidden="true">&#8594;</span>';
       nextBtn.type = 'button';
       
       nextBtn.addEventListener('click', function() {
@@ -246,8 +138,9 @@
           window.location.href = nextUrl;
         }
       });
-      document.body.appendChild(nextBtn);
+      floatNav.appendChild(nextBtn);
     }
+    if (floatNav.children.length) document.body.appendChild(floatNav);
   }
 
   // Inject premium global contact topbar at the top of the body
@@ -420,7 +313,7 @@
     section.innerHTML = 
       '<div class="container">' +
         '<div class="text-center mb-5">' +
-          '<h2 class="section-title text-center mb-2 fw-extrabold display-6" style="color: var(--pumo-navy, #0f172a); font-family: Poppins, system-ui, sans-serif; font-weight: 800;">PUMO Career Journey Roadmap</h2>' +
+          '<h2 class="section-title text-center mb-2 fw-extrabold display-6" style="color: var(--pumo-navy, #0f172a); font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-weight: 800;">PUMO Career Journey Roadmap</h2>' +
           '<p class="section-subtitle text-muted mb-0 text-center">How we train, groom, and place you in global technology companies.</p>' +
         '</div>' +
         '<div class="roadmap-wrapper">' +

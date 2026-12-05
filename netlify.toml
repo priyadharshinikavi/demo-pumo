@@ -1,0 +1,76 @@
+[build]
+  command = "node scripts/netlify-build.js"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+  # The site doesn't need Puppeteer's Chrome (only used locally to build syllabus PDFs)
+  PUPPETEER_SKIP_DOWNLOAD = "true"
+
+# Old IT course pages and syllabi (replaced by the new IT list) -> Courses page, IT section
+[[redirects]]
+  from = "/course-details-full-stack-python.html"
+  to = "/courses.html#it"
+  status = 301
+[[redirects]]
+  from = "/course-details-full-stack-java.html"
+  to = "/courses.html#it"
+  status = 301
+[[redirects]]
+  from = "/course-details-software-testing.html"
+  to = "/courses.html#it"
+  status = 301
+[[redirects]]
+  from = "/course-details-manual-testing.html"
+  to = "/courses.html#it"
+  status = 301
+[[redirects]]
+  from = "/course-details-automation-testing.html"
+  to = "/courses.html#it"
+  status = 301
+[[redirects]]
+  from = "/course-details-artificial-intelligence.html"
+  to = "/courses.html#it"
+  status = 301
+[[redirects]]
+  from = "/course-details-data-science.html"
+  to = "/courses.html#it"
+  status = 301
+[[redirects]]
+  from = "/course-details-data-analyst.html"
+  to = "/courses.html#it"
+  status = 301
+[[redirects]]
+  from = "/course-details-business-analyst.html"
+  to = "/courses.html#it"
+  status = 301
+[[redirects]]
+  from = "/course-details-cyber-security.html"
+  to = "/courses.html#it"
+  status = 301
+[[redirects]]
+  from = "/course-details-aws-devops.html"
+  to = "/courses.html#it"
+  status = 301
+[[redirects]]
+  from = "/course-details-generative-ai.html"
+  to = "/courses.html#it"
+  status = 301
+[[redirects]]
+  from = "/certified-in-c-c-and-core-java.pdf"
+  to = "/courses.html#it"
+  status = 301
+[[redirects]]
+  from = "/certified-in-core-python.pdf"
+  to = "/courses.html#it"
+  status = 301
+[[redirects]]
+  from = "/Python-full-stack-syllabus.pdf"
+  to = "/courses.html#it"
+  status = 301
+
+# Keep private files private even if they ever end up in the publish folder
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"

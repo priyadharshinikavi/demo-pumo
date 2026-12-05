@@ -13,14 +13,17 @@ html,body{height:100%;}
 body{
   margin:0;
   padding-bottom: 86px;
-  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
   color:var(--text);
   background:var(--bg);
 }
 
 h1,h2,h3,h4,h5{
-  font-family: Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
+.fw-extrabold{ font-weight: 800 !important; }
 
 a{color:inherit; text-decoration:none;}
 
@@ -62,11 +65,11 @@ a{color:inherit; text-decoration:none;}
 
 /* Page transitions (fade) */
 .page-fade{
-  animation: pageFade 420ms ease both;
+  animation: pageFade 420ms ease;
 }
 @keyframes pageFade{
-  from{opacity:0; transform: translateY(10px);} 
-  to{opacity:1; transform: translateY(0);} 
+  from{opacity:0;}
+  to{opacity:1;}
 }
 
 /* Navbar */
@@ -83,7 +86,7 @@ a{color:inherit; text-decoration:none;}
 
 .nav-scroll-heading{
   color: var(--text);
-  font-family: Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
   font-size: 1rem;
   font-weight: 900;
   letter-spacing: 0.2px;
@@ -460,7 +463,7 @@ a{color:inherit; text-decoration:none;}
 
 /* Front title styling */
 .flip-front .content .fw-extrabold{
-  font-family: Poppins, system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-weight: 800;
   font-size: 1.5rem;
   letter-spacing: 0.5px;
@@ -615,7 +618,7 @@ a{color:inherit; text-decoration:none;}
 }
 
 .placements-cta h2{
-  font-family: Poppins, system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-weight: 950;
   letter-spacing: 0.2px;
   margin: 0 0 0.6rem;
@@ -635,7 +638,7 @@ a{color:inherit; text-decoration:none;}
   gap: 10px;
   padding: 1.05rem 2.15rem;
   border-radius: 999px;
-  font-family: Poppins, system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-weight: 900;
   letter-spacing: 0.25px;
   color: #fff !important;
@@ -682,7 +685,7 @@ a{color:inherit; text-decoration:none;}
 
 
 .placements-hero-title{
-  font-family: Poppins, system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-weight: 950;
   letter-spacing: 0.2px;
 }
@@ -734,7 +737,7 @@ a{color:inherit; text-decoration:none;}
   padding: 0.55rem 1rem;
   border-radius: 999px;
   font-weight: 850;
-  font-family: Poppins, system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   letter-spacing: 0.2px;
   transition: transform 160ms ease, background 160ms ease, color 160ms ease, border-color 160ms ease;
 }
@@ -780,7 +783,7 @@ a{color:inherit; text-decoration:none;}
 
 .placement-card-body .name{
   font-weight: 950;
-  font-family: Poppins, system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
 .placement-card-body .meta{
@@ -836,7 +839,7 @@ a{color:inherit; text-decoration:none;}
 }
 
 .video-showcase-header h2{
-  font-family: Poppins, system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
 .video-grid{
@@ -902,7 +905,7 @@ a{color:inherit; text-decoration:none;}
 }
 
 .video-card-title{
-  font-family: Poppins, system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-weight: 900;
   letter-spacing: 0.2px;
   font-size: 1rem;
@@ -911,11 +914,31 @@ a{color:inherit; text-decoration:none;}
 }
 
 /* Footer */
+/* Footers are light gradients on every page, so links need dark text */
 .footer-link{
-  color: rgba(255,255,255,0.85);
+  color: #334155;
+  font-weight: 600;
 }
 
-.footer-link:hover{color:white;}
+.footer-link:hover{color: var(--primary);}
+
+/* Footer: stack and center everything on phones/tablets */
+@media (max-width: 767.98px){
+  footer > .container{
+    flex-direction: column;
+    justify-content: center !important;
+    text-align: center;
+  }
+  footer > .container > .d-flex.flex-column{
+    align-items: center !important;
+    min-width: 0 !important;
+    width: 100%;
+  }
+  footer > .container .d-flex.gap-3:not(.flex-column){
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
 
 
 /* Chatbot Robot Styling */
@@ -1141,7 +1164,7 @@ a{color:inherit; text-decoration:none;}
   color: #FFFFFF;
   font-weight: 900;
   letter-spacing: 0.6px;
-  font-family: Poppins, system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   text-shadow: 0 10px 30px rgba(2,6,23,0.35);
 }
 
@@ -1174,7 +1197,7 @@ a{color:inherit; text-decoration:none;}
   flex-wrap:wrap;
   gap: 0.65rem;
   justify-content:center;
-  margin: 0 0 2rem;
+  margin: 0 auto 2rem; /* centered under the centered section heading */
   max-width: 100%;
   padding: 0.85rem 1rem;
   width: max-content;
@@ -1202,7 +1225,7 @@ a{color:inherit; text-decoration:none;}
 
 .program-card-wrap{
   flex:1;
-  min-width:360px;
+  min-width:min(360px, 100%); /* never wider than small phones */
   max-width:none;
   height:100%;
 }
@@ -1286,7 +1309,7 @@ background: linear-gradient(135deg, rgba(0,194,255,0.00), rgba(13,110,253,0.00))
 
 .program-title{
   color:#FFFFFF;
-  font-family: Poppins, system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-weight: 800;
   letter-spacing: 0.4px;
   margin:0;
@@ -1297,7 +1320,7 @@ background: linear-gradient(135deg, rgba(0,194,255,0.00), rgba(13,110,253,0.00))
 
 .program-title-white{
   color:#FFFFFF;
-  font-family: Poppins, system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-weight: 800;
   letter-spacing: 0.4px;
 }
@@ -1449,7 +1472,7 @@ background: linear-gradient(135deg, rgba(0,194,255,0.00), rgba(13,110,253,0.00))
 
 .course-highlights h3{
   color: var(--text);
-  font-family: Poppins, system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-weight: 900;
 }
 
@@ -1519,7 +1542,7 @@ background: linear-gradient(135deg, rgba(0,194,255,0.00), rgba(13,110,253,0.00))
 @media (max-width: 991.98px){
   .program-roadmap{
     border-radius: 18px;
-    justify-content:flex-start;
+    justify-content:center;
     width:100%;
   }
 
@@ -1593,7 +1616,7 @@ background: linear-gradient(135deg, rgba(0,194,255,0.00), rgba(13,110,253,0.00))
 }
 
 .placement-dept-title {
-  font-family: Poppins, system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-weight: 850;
   color: var(--text);
   display: flex;
@@ -1681,7 +1704,7 @@ background: linear-gradient(135deg, rgba(0,194,255,0.00), rgba(13,110,253,0.00))
   background: #E2E8F0;
 }
 .placed-student-name {
-  font-family: Poppins, system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-weight: 800;
   font-size: 1.05rem;
   margin-bottom: 4px;
@@ -1765,7 +1788,7 @@ background: linear-gradient(135deg, rgba(0,194,255,0.00), rgba(13,110,253,0.00))
   display: none; /* Safari and Chrome */
 }
 .sticky-dept-link {
-  font-family: Poppins, system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-weight: 800;
   font-size: 0.8rem;
   letter-spacing: 0.3px;
@@ -1818,7 +1841,7 @@ background: linear-gradient(135deg, rgba(0,194,255,0.00), rgba(13,110,253,0.00))
   padding: 1.5rem 1rem 1rem;
   font-size: 0.9rem;
   font-weight: 700;
-  font-family: Poppins, system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
 @media (max-width: 991.98px) {
@@ -1877,24 +1900,79 @@ background: linear-gradient(135deg, rgba(0,194,255,0.00), rgba(13,110,253,0.00))
   transform: translateY(-50%) scale(0.95);
 }
 .floating-side-btn.floating-prev {
-  left: 24px;
+  left: 8px; /* keep clear of container content */
 }
 .floating-side-btn.floating-next {
-  right: 24px;
+  right: 8px;
 }
 
-@media (max-width: 768px) {
-  .floating-side-btn {
-    width: 44px;
-    height: 44px;
-    font-size: 1.2rem;
+/* Desktop: the wrapper is invisible; buttons keep their side positions. */
+.floating-nav { display: contents; }
+.floating-side-btn .fnav-label { display: none; }
+
+/* Phones/tablets: one compact frosted pill, bottom-left (chatbot owns bottom-right). */
+@media (max-width: 991px) {
+  .floating-nav {
+    position: fixed;
+    left: 14px;
+    bottom: 16px;
+    z-index: 1045;
+    display: flex;
+    align-items: center;
+    height: 40px;
+    padding: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
   }
-  .floating-side-btn.floating-prev {
-    left: 10px;
+  .floating-nav .floating-side-btn,
+  .floating-nav .floating-side-btn:hover,
+  .floating-nav .floating-side-btn:active {
+    position: static;
+    transform: none;
+    width: auto;
+    height: 34px;
+    padding: 0 12px;
+    gap: 6px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    color: #0f172a !important;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.2px;
   }
-  .floating-side-btn.floating-next {
-    right: 10px;
+  .floating-nav .floating-side-btn:active { background: rgba(13, 110, 253, 0.1); }
+  .floating-nav .floating-side-btn .fnav-label { display: inline; }
+  .floating-nav .fnav-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0d6efd, #00c2ff);
+    color: #fff;
+    font-size: 0.75rem;
+    line-height: 1;
   }
+  .floating-nav .floating-prev + .floating-next { border-left: 1px solid rgba(15, 23, 42, 0.1); border-radius: 0 999px 999px 0; }
+  .floating-nav .floating-prev:not(:only-child) { border-radius: 999px 0 0 999px; }
+  /* keep the last footer lines clear of the pill / chatbot */
+  footer, footer[class] { padding-bottom: 76px !important; }
+}
+
+/* Very small phones: icons only, pill gets tighter */
+@media (max-width: 359px) {
+  .floating-nav .floating-side-btn .fnav-label { display: none; }
+  .floating-nav .floating-side-btn { padding: 0 8px; }
+}
 }
 
 
@@ -2044,7 +2122,7 @@ background: linear-gradient(135deg, rgba(0,194,255,0.00), rgba(13,110,253,0.00))
 }
 
 .path-card-title {
-  font-family: Poppins, system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-size: 1.45rem;
   font-weight: 800;
   margin: 0;
@@ -2376,7 +2454,7 @@ background: linear-gradient(135deg, rgba(0,194,255,0.00), rgba(13,110,253,0.00))
 }
 
 .premium-hero-title {
-  font-family: Poppins, system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-size: 3.5rem;
   font-weight: 800;
   margin-bottom: 1rem;
@@ -2468,7 +2546,7 @@ background: linear-gradient(135deg, rgba(0,194,255,0.00), rgba(13,110,253,0.00))
 }
 
 .glass-path-card-title {
-  font-family: Poppins, sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 1.45rem;
   font-weight: 800;
   letter-spacing: -0.5px;
@@ -2680,7 +2758,7 @@ background: linear-gradient(135deg, rgba(0,194,255,0.00), rgba(13,110,253,0.00))
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   padding: 6px 0;
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-size: 13px;
   z-index: 1045;
   position: relative;
@@ -3037,9 +3115,9 @@ background: linear-gradient(135deg, rgba(0,194,255,0.00), rgba(13,110,253,0.00))
 
 .roadmap-student-graphic {
   position: absolute;
-  right: 15px;
-  top: -15px;
-  width: 140px;
+  right: 150px; /* sit beside the final step instead of covering its circle */
+  top: -40px;
+  width: 120px;
   height: auto;
   z-index: 5;
   animation: floatGraphic 3.5s ease-in-out infinite;
@@ -3149,4 +3227,180 @@ background: linear-gradient(135deg, rgba(0,194,255,0.00), rgba(13,110,253,0.00))
   .roadmap-steps.has-8-steps .roadmap-step.step-7 .step-content {
     top: 112px; bottom: auto;
   }
+}
+
+/* =========================================================
+   Alignment fixes (global)
+   ========================================================= */
+
+/* Media never wider than its column */
+img, video, iframe{ max-width: 100%; }
+
+/* Roadmap: step 1 label hangs below the 480px curve area; reserve room so
+   the section's overflow:hidden doesn't clip it */
+@media (min-width: 992px){
+  .roadmap-wrapper{ margin-bottom: 120px; }
+}
+
+/* Bootstrap g-5 gutters (3rem) are wider than the container padding on
+   phones, which pushes rows past the screen edge */
+@media (max-width: 575.98px){
+  .row.g-5, .row.gx-5{ --bs-gutter-x: 1.5rem; }
+}
+
+/* =========================================================
+   Career placement page (domain sections)
+   ========================================================= */
+.placement-sticky-tabs{
+  position: sticky;
+  top: 72px;
+  z-index: 99;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(2,6,23,0.06);
+}
+.placement-sticky-tab{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  color: #475569;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+.placement-sticky-tab:hover{
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  color: #fff;
+  border-color: transparent;
+}
+.placement-domain{
+  padding: 4rem 0;
+  scroll-margin-top: 140px;
+}
+.placement-domain-head{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.domain-kicker{
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+.domain-title{
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-weight: 800;
+  margin: 0.25rem 0 0;
+}
+.domain-chips{ display: flex; flex-wrap: wrap; gap: 8px; }
+.domain-chip{
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(13,110,253,0.08);
+  border: 1px solid rgba(13,110,253,0.15);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+.domain-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+.domain-poster-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.domain-poster{
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(2,6,23,0.06);
+  box-shadow: 0 10px 25px rgba(2,6,23,0.06);
+}
+.domain-poster img{
+  display: block;
+  width: 100%;
+  aspect-ratio: 3/4;
+  height: auto;
+  object-fit: cover;
+}
+.domain-poster figcaption{
+  padding: 8px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+.domain-video-frame{
+  border-radius: 18px;
+  overflow: hidden;
+  background: #000;
+  aspect-ratio: 16/9;
+  box-shadow: 0 20px 45px rgba(2,6,23,0.16);
+}
+.domain-video-frame video{
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.domain-highlights{ padding-left: 1.1rem; }
+.domain-highlights li{ margin-bottom: 0.4rem; }
+
+@media (max-width: 991.98px){
+  .domain-grid{ grid-template-columns: 1fr; }
+}
+@media (max-width: 575.98px){
+  .domain-poster-grid{ grid-template-columns: repeat(2, 1fr); }
+  .placement-sticky-tabs .d-flex{ flex-wrap: nowrap !important; justify-content: flex-start !important; overflow-x: auto; scrollbar-width: none; }
+}
+
+/* =========================================================
+   Courses page: IT course cards with per-level syllabus
+   ========================================================= */
+.it-course-card{ display: flex; flex-direction: column; }
+.it-course-name{ font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 1.05rem; line-height: 1.3; }
+.it-level{
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 0; border-top: 1px solid rgba(2,6,23,0.07);
+}
+.it-level-info{ display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.it-level-badge{
+  align-self: flex-start; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.4px;
+  text-transform: uppercase; padding: 3px 10px; border-radius: 999px;
+}
+.it-level-certified{ background: #ecfdf5; color: #059669; }
+.it-level-professional{ background: #eff6ff; color: #0d6efd; }
+.it-level-masters{ background: #f5f3ff; color: #7c3aed; }
+.it-level-meta{ font-size: 0.8rem; color: #64748b; }
+.it-level-meta i{ margin-right: 2px; }
+.it-syllabus-btn{
+  flex-shrink: 0; font-size: 0.78rem !important; padding: 0.5rem 0.9rem !important;
+  border-radius: 999px !important; letter-spacing: 0.4px; display: inline-flex; align-items: center; gap: 6px;
+}
+.it-enroll-link{
+  margin-top: auto; padding-top: 10px; border-top: 1px solid rgba(2,6,23,0.07);
+  font-weight: 700; font-size: 0.85rem; color: var(--primary);
+}
+.it-enroll-link:hover{ text-decoration: underline; }
+
+/* Phones: smaller chatbot button so it covers less content */
+@media (max-width: 575px) {
+  #chat-toggle { width: 52px; height: 52px; font-size: 1.6rem; }
+  .chatbot-container { right: 14px !important; bottom: 14px !important; }
 }

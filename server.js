@@ -10,8 +10,21 @@ app.use(cors());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
+// Never serve the database or server code as static files
+app.use((req, res, next) => {
+    if (/\.(sqlite3?|db)$|^\/server\.js$|^\/package(-lock)?\.json$/i.test(req.path)) return res.status(404).end();
+    next();
+});
+
 // Serve static files from the current directory
 app.use(express.static(__dirname));
+
+// Local stand-in for Netlify Forms: the contact form posts to /thankyou.html
+app.post('/thankyou.html', (req, res, next) => {
+    const { firstName, lastName, email, phone, interest, message } = req.body;
+    db.run(`INSERT INTO contacts (firstName, lastName, email, phone, interest, message) VALUES (?, ?, ?, ?, ?, ?)`,
+        [firstName, lastName, email, phone, interest, message], () => res.redirect(303, '/thankyou.html'));
+});
 
 // Initialize SQLite Database
 const db = new sqlite3.Database('./database.sqlite', (err) => {

@@ -8,7 +8,7 @@
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- dFlip 3D Flipbook CSS -->
   <link href="dflip/css/dflip.min.css" rel="stylesheet" type="text/css">
@@ -29,7 +29,7 @@
       padding: 0;
       background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
       color: #f8fafc;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       height: 100vh;
       display: flex;
       flex-direction: column;
@@ -203,23 +203,11 @@
     <div id="loading-overlay">
       <div class="spinner"></div>
       <div class="loading-text">Preparing 3D Flipbook...</div>
-      <div id="error-display" style="color: red; margin-top: 15px; background: rgba(0,0,0,0.8); padding: 10px; border-radius: 5px; font-family: monospace; display: none;"></div>
     </div>
     
     <!-- Flipbook Target Element -->
     <div id="flipbook-container"></div>
   </main>
-  
-  <script>
-    window.addEventListener('error', function(e) {
-      document.getElementById('error-display').style.display = 'block';
-      document.getElementById('error-display').innerText += e.message + '\n';
-    });
-    window.addEventListener('unhandledrejection', function(e) {
-      document.getElementById('error-display').style.display = 'block';
-      document.getElementById('error-display').innerText += (e.reason && e.reason.message || e.reason) + '\n';
-    });
-  </script>
 
   <!-- jQuery (Required by dFlip) -->
   <script src="dflip/js/libs/jquery.min.js"></script>
